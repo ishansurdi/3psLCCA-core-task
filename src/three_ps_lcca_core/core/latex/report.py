@@ -225,7 +225,14 @@ def _build_component_section(component_name, component_data):
         return "".join(parts)
 
     if isinstance(component_data, dict):
-        nested_items = list(component_data.items())
+        scalar_rows = _scalar_rows(component_data)
+        nested_items = [
+            (key, value) for key, value in component_data.items() if isinstance(value, dict)
+        ]
+
+        if scalar_rows:
+            parts.append(_build_key_value_table(scalar_rows, ["Field", "Value"]))
+
         if nested_items:
             parts.append(
                 "This component contains nested calculation outputs used by the engine.\n"
@@ -234,6 +241,9 @@ def _build_component_section(component_name, component_data):
                 parts.append(
                     _build_component_section(_humanize(nested_name), nested_value)
                 )
+            return "".join(parts)
+
+        if scalar_rows:
             return "".join(parts)
 
     parts.append(_build_key_value_table([("Value", component_data)], ["Field", "Value"]))
@@ -313,26 +323,50 @@ def _build_formula_block(
     context_map.update(computed_values)
 
     explanation = _explain_formula(component_name, formula_key)
-    substitution = _substitute_formula(formula_text, context_map)
     formatted_result = _format_value(result_value)
+    symbolic_formula = _is_symbolic_formula(formula_text)
 
-    return "".join(
+    parts = [
+        f"{_escape_latex(explanation)}\\par\n",
+        "\\paragraph{Formula}\\mbox{}\\\\\n",
+    ]
+
+    if symbolic_formula:
+        substitution = _substitute_formula(formula_text, context_map)
+        parts.extend(
+            [
+                _display_formula(formula_text),
+                "\\paragraph{Substitution}\\mbox{}\\\\\n",
+                _display_formula(substitution),
+                "\\paragraph{Step-by-Step Derivation}\\mbox{}\\\\\n",
+                "\\begin{enumerate}\n",
+                f"\\item Start from the {_escape_latex(_humanize(formula_key)).lower()} relationship for {_escape_latex(component_name).lower()}.\n",
+                "\\item Insert the input values and any required intermediate values shown in the tables for this component.\n",
+                f"\\item Evaluate the substituted expression to obtain {_escape_latex(_humanize(formula_key)).lower()} = {_escape_latex(formatted_result)}.\n",
+                "\\end{enumerate}\n",
+            ]
+        )
+    else:
+        parts.extend(
+            [
+                f"{_escape_latex(formula_text)}\\par\n",
+                "\\paragraph{Step-by-Step Derivation}\\mbox{}\\\\\n",
+                "\\begin{enumerate}\n",
+                f"\\item Review the supporting inputs and computed values listed for {_escape_latex(component_name).lower()}.\n",
+                "\\item Use the detailed supporting calculation blocks referenced in this component for the full derivation.\n",
+                f"\\item The engine reports {_escape_latex(_humanize(formula_key)).lower()} = {_escape_latex(formatted_result)}.\n",
+                "\\end{enumerate}\n",
+            ]
+        )
+
+    parts.extend(
         [
-            f"{_escape_latex(explanation)}\\par\n",
-            "\\paragraph{Formula}\\mbox{}\\\\\n",
-            _display_formula(formula_text),
-            "\\paragraph{Substitution}\\mbox{}\\\\\n",
-            _display_formula(substitution),
-            "\\paragraph{Step-by-Step Derivation}\\mbox{}\\\\\n",
-            "\\begin{enumerate}\n",
-            f"\\item Start from the {_escape_latex(_humanize(formula_key)).lower()} relationship for {_escape_latex(component_name).lower()}.\n",
-            "\\item Insert the input values and any required intermediate values shown in the tables for this component.\n",
-            f"\\item Evaluate the substituted expression to obtain {_escape_latex(_humanize(formula_key)).lower()} = {_escape_latex(formatted_result)}.\n",
-            "\\end{enumerate}\n",
             "\\paragraph{Final Computed Value}\\mbox{}\\\\\n",
             _display_formula(f"{_humanize(formula_key)} = {formatted_result}"),
         ]
     )
+
+    return "".join(parts)
 
 
 def _build_key_value_table(rows, headers):
@@ -505,6 +539,13 @@ def _is_breakdown_dict(value):
     return isinstance(value, dict) and any(
         key in value for key in ("formulae", "inputs", "computed_values")
     )
+
+
+def _is_symbolic_formula(formula_text):
+    text = str(formula_text)
+    if text.lower().startswith("calculated based on"):
+        return False
+    return any(operator in text for operator in (" x ", " / ", " + ", " - ", "="))
 
 
 def _tokenize(value):
