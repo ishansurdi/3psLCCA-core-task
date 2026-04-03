@@ -1,5 +1,7 @@
 import copy
 import os
+import shutil
+import subprocess
 import tempfile
 import unittest
 
@@ -47,6 +49,38 @@ class LatexReportGenerationTests(unittest.TestCase):
                 self.assertFalse(os.path.exists(os.path.join(temp_dir, "debug")))
             finally:
                 os.chdir(previous_cwd)
+
+    @unittest.skipUnless(shutil.which("pdflatex"), "pdflatex is not available on PATH")
+    def test_generated_report_compiles_with_pdflatex(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            output_path = os.path.join(temp_dir, "LCCA_Report.tex")
+
+            run_full_lcc_analysis(
+                copy.deepcopy(Input_global),
+                copy.deepcopy(life_cycle_construction_cost_breakdown),
+                latex_report=True,
+                latex_output_path=output_path,
+            )
+
+            compile_result = subprocess.run(
+                [
+                    "pdflatex",
+                    "-interaction=nonstopmode",
+                    "-halt-on-error",
+                    os.path.basename(output_path),
+                ],
+                cwd=temp_dir,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+
+            self.assertEqual(
+                compile_result.returncode,
+                0,
+                msg=compile_result.stdout + "\n" + compile_result.stderr,
+            )
+            self.assertTrue(os.path.exists(os.path.join(temp_dir, "LCCA_Report.pdf")))
 
 
 if __name__ == "__main__":

@@ -95,67 +95,19 @@ Social: Initial Road User Cost & 20,064,546.22 \\
 Stage Total & 36,113,190.09143 \\ 
 \bottomrule
 \end{longtable}
-\subsection{Initial Stage Aggregate}
+\subsection{Initial Construction Cost}
 \subsubsection{Initial Construction Cost}
-This calculation evaluates initial construction cost for the initial stage aggregate component.\par
+This calculation evaluates initial construction cost for the initial construction cost component.\par
 \paragraph{Formula}\mbox{}\\
 initial\_construction\_cost\par
 \paragraph{Step-by-Step Derivation}\mbox{}\\
 \begin{enumerate}
-\item Review the supporting inputs and computed values listed for initial stage aggregate.
+\item Review the supporting inputs and computed values listed for initial construction cost.
 \item Use the detailed supporting calculation blocks referenced in this component for the full derivation.
 \item The engine reports initial construction cost = 12,843,979.44.
 \end{enumerate}
 \paragraph{Final Computed Value}\mbox{}\\
 \[ \text{Initial} \text{Construction} \text{Cost} \text{=} 12{,}843{,}979.44 \]
-\subsubsection{Initial Material Carbon Emission Cost}
-This calculation quantifies the emissions-related cost associated with the initial stage aggregate activity.\par
-\paragraph{Formula}\mbox{}\\
-initial\_carbon\_cost\par
-\paragraph{Step-by-Step Derivation}\mbox{}\\
-\begin{enumerate}
-\item Review the supporting inputs and computed values listed for initial stage aggregate.
-\item Use the detailed supporting calculation blocks referenced in this component for the full derivation.
-\item The engine reports initial material carbon emission cost = 2,065,434.91.
-\end{enumerate}
-\paragraph{Final Computed Value}\mbox{}\\
-\[ \text{Initial} \text{Material} \text{Carbon} \text{Emission} \text{Cost} \text{=} 2{,}065{,}434.91 \]
-\subsubsection{Initial Road User Cost}
-This calculation estimates the user-delay cost borne by traffic while the initial stage aggregate activity is in progress.\par
-\paragraph{Formula}\mbox{}\\
-calculated based on construction duration and daily road user cost\par
-\paragraph{Step-by-Step Derivation}\mbox{}\\
-\begin{enumerate}
-\item Review the supporting inputs and computed values listed for initial stage aggregate.
-\item Use the detailed supporting calculation blocks referenced in this component for the full derivation.
-\item The engine reports initial road user cost = 20,064,546.22.
-\end{enumerate}
-\paragraph{Final Computed Value}\mbox{}\\
-\[ \text{Initial} \text{Road} \text{User} \text{Cost} \text{=} 20{,}064{,}546.22 \]
-\subsubsection{Initial Vehicular Emission Cost}
-This calculation quantifies the emissions-related cost associated with the initial stage aggregate activity.\par
-\paragraph{Formula}\mbox{}\\
-calculated based on construction duration and daily vehicular emission cost\par
-\paragraph{Step-by-Step Derivation}\mbox{}\\
-\begin{enumerate}
-\item Review the supporting inputs and computed values listed for initial stage aggregate.
-\item Use the detailed supporting calculation blocks referenced in this component for the full derivation.
-\item The engine reports initial vehicular emission cost = 923,557.7.
-\end{enumerate}
-\paragraph{Final Computed Value}\mbox{}\\
-\[ \text{Initial} \text{Vehicular} \text{Emission} \text{Cost} \text{=} 923{,}557.7 \]
-\subsubsection{Time Cost Of Loan}
-This calculation estimates the financing burden during the construction or reconstruction period.\par
-\paragraph{Formula}\mbox{}\\
-calculated based on initial construction cost, loan interest rate, and construction period\par
-\paragraph{Step-by-Step Derivation}\mbox{}\\
-\begin{enumerate}
-\item Review the supporting inputs and computed values listed for initial stage aggregate.
-\item Use the detailed supporting calculation blocks referenced in this component for the full derivation.
-\item The engine reports time cost of loan = 215,671.82143.
-\end{enumerate}
-\paragraph{Final Computed Value}\mbox{}\\
-\[ \text{Time} \text{Cost} \text{Of} \text{Loan} \text{=} 215{,}671.82143 \]
 \paragraph{Input Values}\mbox{}\\
 \begin{longtable}{p{0.55\textwidth}p{0.35\textwidth}}
 \toprule
@@ -167,9 +119,91 @@ Input & Value \\
 \midrule
 \endhead
 Initial Construction Cost & 12,843,979.44 \\ 
+\bottomrule
+\end{longtable}
+\paragraph{Computed Values}\mbox{}\\
+\begin{longtable}{p{0.55\textwidth}p{0.35\textwidth}}
+\toprule
+Computed Quantity & Value \\ 
+\midrule
+\endfirsthead
+\toprule
+Computed Quantity & Value \\ 
+\midrule
+\endhead
+Initial Construction Cost & 12,843,979.44 \\ 
+\bottomrule
+\end{longtable}
+\subsection{Initial Material Carbon Emission Cost}
+\subsubsection{Initial Material Carbon Emission Cost}
+This calculation quantifies the emissions-related cost associated with the initial material carbon emission cost activity.\par
+\paragraph{Formula}\mbox{}\\
+initial\_carbon\_cost\par
+\paragraph{Step-by-Step Derivation}\mbox{}\\
+\begin{enumerate}
+\item Review the supporting inputs and computed values listed for initial material carbon emission cost.
+\item Use the detailed supporting calculation blocks referenced in this component for the full derivation.
+\item The engine reports initial material carbon emission cost = 2,065,434.91.
+\end{enumerate}
+\paragraph{Final Computed Value}\mbox{}\\
+\[ \text{Initial} \text{Material} \text{Carbon} \text{Emission} \text{Cost} \text{=} 2{,}065{,}434.91 \]
+\paragraph{Input Values}\mbox{}\\
+\begin{longtable}{p{0.55\textwidth}p{0.35\textwidth}}
+\toprule
+Input & Value \\ 
+\midrule
+\endfirsthead
+\toprule
+Input & Value \\ 
+\midrule
+\endhead
 Initial Carbon Cost & 2,065,434.91 \\ 
-Construction Period In Years & 0.433333 \\ 
-Days Per Month & 30 \\ 
+\bottomrule
+\end{longtable}
+\paragraph{Computed Values}\mbox{}\\
+\begin{longtable}{p{0.55\textwidth}p{0.35\textwidth}}
+\toprule
+Computed Quantity & Value \\ 
+\midrule
+\endfirsthead
+\toprule
+Computed Quantity & Value \\ 
+\midrule
+\endhead
+Initial Material Carbon Emission Cost & 2,065,434.91 \\ 
+\bottomrule
+\end{longtable}
+\subsection{Initial Road User Cost}
+\subsubsection{Initial Road User Cost}
+This calculation estimates the user-delay cost borne by traffic while the initial road user cost activity is in progress.\par
+\paragraph{Formula}\mbox{}\\
+\[ \text{daily ruc} \times \text{duration days} \times \text{sum of present worth factor} \]
+\paragraph{Substitution}\mbox{}\\
+\[ 128{,}618.89 \times 156 \times 1 \]
+\paragraph{Step-by-Step Derivation}\mbox{}\\
+\begin{enumerate}
+\item Start from the initial road user cost relationship for initial road user cost.
+\item Insert the input values and any required intermediate values shown in the tables for this component.
+\item Evaluate the substituted expression to obtain initial road user cost = 20,064,546.22.
+\end{enumerate}
+\paragraph{Final Computed Value}\mbox{}\\
+\[ \text{Initial} \text{Road} \text{User} \text{Cost} \text{=} 20{,}064{,}546.22 \]
+\paragraph{Input Values}\mbox{}\\
+\begin{longtable}{p{0.55\textwidth}p{0.35\textwidth}}
+\toprule
+Input & Value \\ 
+\midrule
+\endfirsthead
+\toprule
+Input & Value \\ 
+\midrule
+\endhead
+Daily Ruc & 128,618.89 \\ 
+Daily Emission Kgco2E & 772.245192 \\ 
+Duration Days & 156 \\ 
+Social Cost Of Carbon Per Kgco2E & 0.0864 \\ 
+Currency Conversion & 88.73 \\ 
+Sum Of Present Worth Factor & 1 \\ 
 \bottomrule
 \end{longtable}
 \paragraph{Computed Values}\mbox{}\\
@@ -183,7 +217,96 @@ Computed Quantity & Value \\
 \midrule
 \endhead
 Initial Road User Cost & 20,064,546.22 \\ 
+\bottomrule
+\end{longtable}
+\subsection{Initial Vehicular Emission Cost}
+\subsubsection{Initial Vehicular Emission Cost}
+This calculation quantifies the emissions-related cost associated with the initial vehicular emission cost activity.\par
+\paragraph{Formula}\mbox{}\\
+\[ \text{daily emission kgco2e} \times \text{duration days} \times \text{social cost of carbon per kgco2e} \times \text{currency conversion} \times \text{sum of present worth factor} \]
+\paragraph{Substitution}\mbox{}\\
+\[ 772.245192 \times 156 \times 0.0864 \times 88.73 \times 1 \]
+\paragraph{Step-by-Step Derivation}\mbox{}\\
+\begin{enumerate}
+\item Start from the initial vehicular emission cost relationship for initial vehicular emission cost.
+\item Insert the input values and any required intermediate values shown in the tables for this component.
+\item Evaluate the substituted expression to obtain initial vehicular emission cost = 923,557.7.
+\end{enumerate}
+\paragraph{Final Computed Value}\mbox{}\\
+\[ \text{Initial} \text{Vehicular} \text{Emission} \text{Cost} \text{=} 923{,}557.7 \]
+\paragraph{Input Values}\mbox{}\\
+\begin{longtable}{p{0.55\textwidth}p{0.35\textwidth}}
+\toprule
+Input & Value \\ 
+\midrule
+\endfirsthead
+\toprule
+Input & Value \\ 
+\midrule
+\endhead
+Daily Ruc & 128,618.89 \\ 
+Daily Emission Kgco2E & 772.245192 \\ 
+Duration Days & 156 \\ 
+Social Cost Of Carbon Per Kgco2E & 0.0864 \\ 
+Currency Conversion & 88.73 \\ 
+Sum Of Present Worth Factor & 1 \\ 
+\bottomrule
+\end{longtable}
+\paragraph{Computed Values}\mbox{}\\
+\begin{longtable}{p{0.55\textwidth}p{0.35\textwidth}}
+\toprule
+Computed Quantity & Value \\ 
+\midrule
+\endfirsthead
+\toprule
+Computed Quantity & Value \\ 
+\midrule
+\endhead
 Initial Vehicular Emission Cost & 923,557.7 \\ 
+\bottomrule
+\end{longtable}
+\subsection{Time Cost Of Loan}
+\subsubsection{Time Cost Of Loan}
+This calculation estimates the financing burden during the construction or reconstruction period.\par
+\paragraph{Formula}\mbox{}\\
+\[ \text{initial cost of construction} \times \text{interest rate} \times \text{time for construction years} \times \text{investment ratio} \times \text{sum of present worth factor} \]
+\paragraph{Substitution}\mbox{}\\
+\[ 12{,}843{,}979.44 \times 0.0775 \times 0.433333 \times 0.5 \times 1 \]
+\paragraph{Step-by-Step Derivation}\mbox{}\\
+\begin{enumerate}
+\item Start from the time cost of loan relationship for time cost of loan.
+\item Insert the input values and any required intermediate values shown in the tables for this component.
+\item Evaluate the substituted expression to obtain time cost of loan = 215,671.82143.
+\end{enumerate}
+\paragraph{Final Computed Value}\mbox{}\\
+\[ \text{Time} \text{Cost} \text{Of} \text{Loan} \text{=} 215{,}671.82143 \]
+\paragraph{Input Values}\mbox{}\\
+\begin{longtable}{p{0.55\textwidth}p{0.35\textwidth}}
+\toprule
+Input & Value \\ 
+\midrule
+\endfirsthead
+\toprule
+Input & Value \\ 
+\midrule
+\endhead
+Initial Cost Of Construction & 12,843,979.44 \\ 
+Interest Rate & 0.0775 \\ 
+Time For Construction Years & 0.433333 \\ 
+Investment Ratio & 0.5 \\ 
+Sum Of Present Worth Factor & 1 \\ 
+\bottomrule
+\end{longtable}
+\paragraph{Computed Values}\mbox{}\\
+\begin{longtable}{p{0.55\textwidth}p{0.35\textwidth}}
+\toprule
+Computed Quantity & Value \\ 
+\midrule
+\endfirsthead
+\toprule
+Computed Quantity & Value \\ 
+\midrule
+\endhead
 Time Cost Of Loan & 215,671.82143 \\ 
 \bottomrule
 \end{longtable}
@@ -874,24 +997,28 @@ This calculation converts the major repair carbon and road user costs cost into 
 \subsubsection{Road User Cost}
 This calculation estimates the user-delay cost borne by traffic while the major repair carbon and road user costs activity is in progress.\par
 \paragraph{Formula}\mbox{}\\
-calculated based on disruption duration and daily road user cost\par
+\[ \text{daily ruc} \times \text{disruption days} \times \text{sum of present worth factor for repair} \]
+\paragraph{Substitution}\mbox{}\\
+\[ 128{,}618.89 \times 90 \times 2.274 \]
 \paragraph{Step-by-Step Derivation}\mbox{}\\
 \begin{enumerate}
-\item Review the supporting inputs and computed values listed for major repair carbon and road user costs.
-\item Use the detailed supporting calculation blocks referenced in this component for the full derivation.
-\item The engine reports road user cost = 26,323,141.21.
+\item Start from the road user cost relationship for major repair carbon and road user costs.
+\item Insert the input values and any required intermediate values shown in the tables for this component.
+\item Evaluate the substituted expression to obtain road user cost = 26,323,141.21.
 \end{enumerate}
 \paragraph{Final Computed Value}\mbox{}\\
 \[ \text{Road} \text{User} \text{Cost} \text{=} 26{,}323{,}141.21 \]
 \subsubsection{Vehicular Emission Cost}
 This calculation quantifies the emissions-related cost associated with the major repair carbon and road user costs activity.\par
 \paragraph{Formula}\mbox{}\\
-calculated based on disruption duration and daily vehicular emission cost\par
+\[ \text{daily emission kgco2e} \times \text{disruption days} \times \text{social cost of carbon per kgco2e} \times \text{currency conversion} \times \text{sum of present worth factor for repair} \]
+\paragraph{Substitution}\mbox{}\\
+\[ 772.245192 \times 90 \times 0.0864 \times 88.73 \times 2.274 \]
 \paragraph{Step-by-Step Derivation}\mbox{}\\
 \begin{enumerate}
-\item Review the supporting inputs and computed values listed for major repair carbon and road user costs.
-\item Use the detailed supporting calculation blocks referenced in this component for the full derivation.
-\item The engine reports vehicular emission cost = 1,211,636.67.
+\item Start from the vehicular emission cost relationship for major repair carbon and road user costs.
+\item Insert the input values and any required intermediate values shown in the tables for this component.
+\item Evaluate the substituted expression to obtain vehicular emission cost = 1,211,636.67.
 \end{enumerate}
 \paragraph{Final Computed Value}\mbox{}\\
 \[ \text{Vehicular} \text{Emission} \text{Cost} \text{=} 1{,}211{,}636.67 \]
@@ -1075,24 +1202,28 @@ This calculation converts the replacement costs for bearing and expansion joint 
 \subsubsection{Road User Cost}
 This calculation estimates the user-delay cost borne by traffic while the replacement costs for bearing and expansion joint activity is in progress.\par
 \paragraph{Formula}\mbox{}\\
-calculated based on duration of replacement and daily road user cost\par
+\[ \text{daily ruc} \times \text{duration of replacement in days} \times \text{sum of present worth factor for replacement} \]
+\paragraph{Substitution}\mbox{}\\
+\[ 128{,}618.89 \times 2 \times 1.554 \]
 \paragraph{Step-by-Step Derivation}\mbox{}\\
 \begin{enumerate}
-\item Review the supporting inputs and computed values listed for replacement costs for bearing and expansion joint.
-\item Use the detailed supporting calculation blocks referenced in this component for the full derivation.
-\item The engine reports road user cost = 399,747.5.
+\item Start from the road user cost relationship for replacement costs for bearing and expansion joint.
+\item Insert the input values and any required intermediate values shown in the tables for this component.
+\item Evaluate the substituted expression to obtain road user cost = 399,747.5.
 \end{enumerate}
 \paragraph{Final Computed Value}\mbox{}\\
 \[ \text{Road} \text{User} \text{Cost} \text{=} 399{,}747.5 \]
 \subsubsection{Vehicular Emission Cost}
 This calculation quantifies the emissions-related cost associated with the replacement costs for bearing and expansion joint activity.\par
 \paragraph{Formula}\mbox{}\\
-calculated based on duration of replacement and daily vehicular emission cost\par
+\[ \text{daily emission kgco2e} \times \text{duration of replacement in days} \times \text{social cost of carbon per kgco2e} \times \text{currency conversion} \times \text{sum of present worth factor for replacement} \]
+\paragraph{Substitution}\mbox{}\\
+\[ 772.245192 \times 2 \times 0.0864 \times 88.73 \times 1.554 \]
 \paragraph{Step-by-Step Derivation}\mbox{}\\
 \begin{enumerate}
-\item Review the supporting inputs and computed values listed for replacement costs for bearing and expansion joint.
-\item Use the detailed supporting calculation blocks referenced in this component for the full derivation.
-\item The engine reports vehicular emission cost = 18,400.11.
+\item Start from the vehicular emission cost relationship for replacement costs for bearing and expansion joint.
+\item Insert the input values and any required intermediate values shown in the tables for this component.
+\item Evaluate the substituted expression to obtain vehicular emission cost = 18,400.11.
 \end{enumerate}
 \paragraph{Final Computed Value}\mbox{}\\
 \[ \text{Vehicular} \text{Emission} \text{Cost} \text{=} 18{,}400.11 \]

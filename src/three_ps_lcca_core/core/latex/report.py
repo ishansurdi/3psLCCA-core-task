@@ -191,9 +191,93 @@ def _extract_components(stage_key, stage_data):
         return []
 
     if stage_key == "initial_stage":
-        return [("Initial Stage Aggregate", debug_breakdown)]
+        return _extract_initial_stage_components(debug_breakdown)
 
     return [(_humanize(key), value) for key, value in debug_breakdown.items()]
+
+
+def _extract_initial_stage_components(debug_breakdown):
+    components = [
+        (
+            "Initial Construction Cost",
+            {
+                "formulae": {"initial_construction_cost": "initial_construction_cost"},
+                "inputs": {
+                    "initial_construction_cost": debug_breakdown.get("inputs", {}).get(
+                        "initial_construction_cost"
+                    )
+                },
+                "computed_values": {
+                    "initial_construction_cost": debug_breakdown.get("inputs", {}).get(
+                        "initial_construction_cost"
+                    )
+                },
+            },
+        ),
+        (
+            "Initial Material Carbon Emission Cost",
+            {
+                "formulae": {
+                    "initial_material_carbon_emission_cost": "initial_carbon_cost"
+                },
+                "inputs": {
+                    "initial_carbon_cost": debug_breakdown.get("inputs", {}).get(
+                        "initial_carbon_cost"
+                    )
+                },
+                "computed_values": {
+                    "initial_material_carbon_emission_cost": debug_breakdown.get(
+                        "inputs", {}
+                    ).get("initial_carbon_cost")
+                },
+            },
+        ),
+    ]
+
+    road_user_breakdown = debug_breakdown.get("road_user_cost_breakdown", {})
+    if road_user_breakdown:
+        components.extend(
+            [
+                (
+                    "Initial Road User Cost",
+                    {
+                        "formulae": {
+                            "initial_road_user_cost": road_user_breakdown.get(
+                                "formulae", {}
+                            ).get("road_user_cost")
+                        },
+                        "inputs": road_user_breakdown.get("inputs", {}),
+                        "computed_values": {
+                            "initial_road_user_cost": road_user_breakdown.get(
+                                "computed_values", {}
+                            ).get("road_user_cost")
+                        },
+                    },
+                ),
+                (
+                    "Initial Vehicular Emission Cost",
+                    {
+                        "formulae": {
+                            "initial_vehicular_emission_cost": road_user_breakdown.get(
+                                "formulae", {}
+                            ).get("vehicular_emission_cost")
+                        },
+                        "inputs": road_user_breakdown.get("inputs", {}),
+                        "computed_values": {
+                            "initial_vehicular_emission_cost": road_user_breakdown.get(
+                                "computed_values", {}
+                            ).get("vehicular_emission_cost")
+                        },
+                    },
+                ),
+            ]
+        )
+
+    time_cost_breakdown = debug_breakdown.get("total_time_cost_of_loan")
+    if time_cost_breakdown:
+        components.append(("Time Cost Of Loan", time_cost_breakdown))
+
+    return components
 
 
 def _build_component_section(component_name, component_data):
@@ -274,6 +358,7 @@ def _build_breakdown_content(component_name, breakdown, context):
                     inputs,
                     computed_values,
                     result_value,
+                    context,
                 )
             )
     else:
@@ -317,8 +402,9 @@ def _build_formula_block(
     inputs,
     computed_values,
     result_value,
+    context,
 ):
-    context_map = {}
+    context_map = _flatten_scalar_context(context)
     context_map.update(inputs)
     context_map.update(computed_values)
 
@@ -438,6 +524,21 @@ def _scalar_rows(data, exclude_keys=None):
         if isinstance(value, (int, float, str)):
             rows.append((key, value))
     return rows
+
+
+def _flatten_scalar_context(data, prefix=""):
+    flattened = {}
+    if not isinstance(data, dict):
+        return flattened
+
+    for key, value in data.items():
+        composite_key = f"{prefix}{key}" if not prefix else f"{prefix}_{key}"
+        if isinstance(value, dict):
+            flattened.update(_flatten_scalar_context(value, composite_key))
+        elif isinstance(value, (int, float, str)):
+            flattened[composite_key] = value
+
+    return flattened
 
 
 def _resolve_formula_result(formula_key, computed_values, context):

@@ -484,8 +484,8 @@ class StageCostCalculator:
                     "major_repair_carbon_cost": "cost_of_initial_carbon_emissions_in x percentage_of_initial_carbon_emission_cost / 100",
                     "present_value_of_major_repair_costs": "major_repair_cost x present_worth_factor",
                     "present_value_of_major_repair_carbon_costs": "major_repair_carbon_cost x present_worth_factor",
-                    "road_user_cost": "calculated based on disruption duration and daily road user cost",
-                    "vehicular_emission_cost": "calculated based on disruption duration and daily vehicular emission cost",
+                    "road_user_cost": "daily_ruc x disruption_days x sum_of_present_worth_factor_for_repair",
+                    "vehicular_emission_cost": "daily_emission_kgco2e x disruption_days x social_cost_of_carbon_per_kgco2e x currency_conversion x sum_of_present_worth_factor_for_repair",
                 },
                 "inputs": {
                     "initial_cost_of_construction": self.initial_construction_cost,
@@ -568,8 +568,8 @@ class StageCostCalculator:
                 "formulae": {
                     "replacement_cost": "cost_of_super_structure x percentage_of_super_structure_cost / 100",
                     "present_value_of_replacement_costs": "replacement_cost x present_worth_factor",
-                    "road_user_cost": "calculated based on duration of replacement and daily road user cost",
-                    "vehicular_emission_cost": "calculated based on duration of replacement and daily vehicular emission cost",
+                    "road_user_cost": "daily_ruc x duration_of_replacement_in_days x sum_of_present_worth_factor_for_replacement",
+                    "vehicular_emission_cost": "daily_emission_kgco2e x duration_of_replacement_in_days x social_cost_of_carbon_per_kgco2e x currency_conversion x sum_of_present_worth_factor_for_replacement",
                 },
                 "inputs": {
                     "cost_of_super_structure": cost_of_super_structure,
@@ -729,9 +729,9 @@ class StageCostCalculator:
                 "formulae": {
                     "initial_construction_cost": "initial_construction_cost",
                     "initial_material_carbon_emission_cost": "initial_carbon_cost",
-                    "initial_road_user_cost": "calculated based on construction duration and daily road user cost",
-                    "initial_vehicular_emission_cost": "calculated based on construction duration and daily vehicular emission cost",
-                    "time_cost_of_loan": "calculated based on initial construction cost, loan interest rate, and construction period",
+                    "initial_road_user_cost": "daily_ruc x duration_days x sum_of_present_worth_factor",
+                    "initial_vehicular_emission_cost": "daily_emission_kgco2e x duration_days x social_cost_of_carbon_per_kgco2e x currency_conversion x sum_of_present_worth_factor",
+                    "time_cost_of_loan": "initial_cost_of_construction x interest_rate x time_for_construction_years x investment_ratio x sum_of_present_worth_factor",
                 },
                 "inputs": {
                     "initial_construction_cost": self.initial_construction_cost,
